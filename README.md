@@ -1,4 +1,4 @@
-# 🎵 RateYourMusic Album Recommender System
+# RateYourMusic — Content-Based Album Recommendation
 
 > A content-based recommender that uses crowdsourced album reviews to find music matching any combination of genre + instrument + vibe. Compares TF-IDF exact-match vs. embedding-based semantic similarity with sentiment-aware evidence.
 
@@ -12,20 +12,9 @@
 
 **Output:** Top album recommendations with similarity scores, sentiment context, and evidence snippets from real reviews.
 
-```
-Query: "post-punk" + "guitar" + "melancholy"
+Illustrative query: `post-punk + guitar + melancholy`. The notebooks produce ranked albums from the review corpus; results vary with the query and available reviews.
 
- Rank  Album                        Artist              Score   Sentiment
- ───── ──────────────────────────── ─────────────────── ─────── ──────────
-  1    Disintegration               The Cure            0.87    ✅ Positive
-  2    Unknown Pleasures            Joy Division        0.83    ✅ Positive
-  3    Pornography                  The Cure            0.79    ✅ Positive
-
- Evidence: "...the guitar work is hauntingly melancholy, dripping
-           with reverb and post-punk atmosphere..."
-```
-
-> *Example output — actual results depend on the review corpus.*
+[Portfolio case study](https://www.andrewwhitedata.com/music-recommender-system)
 
 ---
 
@@ -60,7 +49,7 @@ Scrape RateYourMusic reviews
 | **TF-IDF + Sentiment** | Same as above, but filters out negative mentions | Avoiding false positives (album mentioned "guitar" negatively) |
 | **Embeddings + Cosine** | Semantic similarity via sentence embeddings | Vibe-based discovery ("shredding" ≈ "guitar riffs") |
 
-**Key finding:** TF-IDF dominates when users know exactly what they want. Embeddings win when the query is abstract or uses non-standard vocabulary. Sentiment filtering improves trust in both.
+**Design trade-off:** TF-IDF favors exact terms; embeddings support semantic matches; sentiment filtering can remove negatively described attributes. These are qualitative observations, not a measured benchmark across users.
 
 ---
 
@@ -100,12 +89,12 @@ Reviews are aggregated at the **album level** to form a crowd-sourced descriptio
 ## Repository Structure
 
 ```
-├── RateyourMusic_Recommender.ipynb
-├── RateyourMusic_Webscraper.ipynb           
-├── data/                
+├── RateYourMusic_Recommender.ipynb
+├── RateYourMusic_Webscraper.ipynb           
+├── Data/                
 │   └── rym_reviews_FINAL.csv
 ├── README.md
-└── .gitignore
+└── rym-gitignore
 ```
 
 ---
@@ -116,7 +105,7 @@ Reviews are aggregated at the **album level** to form a crowd-sourced descriptio
 git clone https://github.com/awhite121/RateYourMusic-Recommender-System.git
 cd RateYourMusic-Recommender-System
 pip install pandas numpy scikit-learn nltk vaderSentiment sentence-transformers
-jupyter notebook recommender.ipynb
+jupyter notebook RateYourMusic_Recommender.ipynb
 ```
 
 ---
